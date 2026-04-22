@@ -1,0 +1,46 @@
+BÁO CÁO THẨM ĐỊNH CEO: DỰ ÁN TA_CHATBOT
+Người thực hiện: CEO (Professional & Strict Mode)
+
+Ngày: 22/04/2026
+
+Đối tượng: AI TA Chatbot Team
+
+⚠️ LƯU Ý QUAN TRỌNG
+Đánh giá này bỏ qua các yếu tố cảm xúc và sự nỗ lực cá nhân. Tôi chỉ tập trung vào Khả năng thực thi, Quản trị rủi ro và Hiệu quả kinh tế theo tiêu chuẩn Enterprise Readiness.
+
+1. PHÂN TÍCH CHI PHÍ (COST ANALYSIS): QUÁ LẠC QUAN
+Các bạn đang mắc sai lầm kinh điển của dân kỹ thuật khi nhìn vào những con số "lý tưởng" trên giấy tờ.
+
+Nhân lực Review (Human-in-the-loop): Các bạn dự tính 2-3h/tuần cho TA review. Thực tế, khi hệ thống mới vận hành (MVP), tỷ lệ Hallucination (ảo tưởng) sẽ rất cao. Việc kiểm soát chất lượng, dán nhãn lại dữ liệu để tinh chỉnh Prompt sẽ tốn ít nhất 10-15h/tuần. Đừng quên tính phí cơ hội của TA.
+
+Chi phí "Ẩn" On-premise: Ghi mức $0 cho GPU Server là sai lầm về kế toán. Trong doanh nghiệp, không có gì là miễn phí. Các bạn phải tính chi phí khấu hao thiết bị, bảo trì và điện năng.
+
+Tính kinh tế theo quy mô (Scalability): Khi số lượng User tăng từ 50 lên 500 (gấp 10 lần), chi phí dự kiến chỉ tăng từ $120 lên $355 (gấp ~3 lần). Đây là sự lạc quan quá mức. Chi phí lưu trữ, băng thông và đặc biệt là công sức quản lý hệ thống phân tán (Hybrid) sẽ tăng theo cấp số nhân khi hệ thống trở nên phức tạp hơn.
+
+2. RỦI RO VẬN HÀNH (RELIABILITY): THIẾU KỊCH BẢN "THẢM HỌA"
+Các bạn liệt kê 3 kịch bản lỗi, nhưng đó mới chỉ là các lỗi kỹ thuật vặt.
+
+Lỗ hổng bảo mật PII (Data Leakage): Các bạn chọn mô hình Hybrid để bảo mật. Nhưng nếu lớp PII Classifier bị qua mặt bởi kỹ thuật "Prompt Injection" thì sao? Nếu dữ liệu sinh viên bị lộ lên Cloud OpenAI, ai sẽ chịu trách nhiệm pháp lý trước nhà trường? Các bạn chưa có phương án bảo hiểm rủi ro này.
+
+Sự cố On-prem: Nếu server tại chỗ sập (mất điện, lỗi phần cứng), hệ thống của bạn sẽ tê liệt hoàn toàn vì đó là nơi đặt RAG Layer và PII Filter. Một CEO sẽ không chấp nhận hệ thống dừng hoạt động mà không có phương án Disaster Recovery (Phục hồi sau thảm họa) thực thụ.
+
+3. LỘ TRÌNH VÀ CAM KẾT (TRACK & NEXT STEPS)
+Đánh giá năng lực tự mãn: Các bạn tự chấm AI Engineering 4/5 nhưng lại thừa nhận "Evaluation pipeline chưa hoàn thiện". Trong doanh nghiệp, nếu không đo lường được (evaluate) thì kỹ thuật đó coi như bằng 0.
+
+Thiếu KPI kinh doanh: Mục tiêu "Auto-resolution Rate 65%" là một con số vô hồn. Các bạn cần chứng minh con số này giúp giảm bao nhiêu % ngân sách thuê TA cho khoa. Tôi cần nhìn thấy dòng tiền được tối ưu, không phải nhìn thấy "sinh viên cảm thấy hài lòng" một cách chung chung.
+
+4. ĐỐI CHIẾU VỚI YÊU CẦU FILE 01 & 02
+Dựa trên yêu cầu từ file hướng dẫn, bản proposal vẫn còn những lỗ hổng:
+
+Bối cảnh tích hợp (Integration): File 01 yêu cầu làm rõ việc tích hợp với hệ thống cũ. Bản thảo chưa nói rõ cách lấy dữ liệu sinh viên từ Portal hay LMS theo thời gian thực.
+
+Quy trình phê duyệt (Audit Trail): Mới chỉ nhắc tên kỹ thuật mà chưa có quy trình: Ai có quyền xem log? Log được lưu bao lâu để phục vụ thanh tra đào tạo?
+
+🚀 YÊU CẦU CẢI THIỆN NGAY LẬP TỨC:
+Viết lại phần Cost: Đưa thêm biến số rủi ro (Contingency fund 20%).
+
+Siết chặt Security: Mô tả kỹ hơn về lớp PII Scrubber. Nếu nó lỗi, hệ thống phải dừng ngay lập tức (Fail-stop) thay vì chạy tiếp.
+
+Làm rõ giá trị kinh tế: Tìm cách đưa chi phí vận hành xuống dưới 1 USD/user/tháng bằng cách tối ưu hóa On-prem triệt để hơn.
+
+Nộp lại bản thảo mới sau khi đã giải quyết triệt để các vấn đề trên.

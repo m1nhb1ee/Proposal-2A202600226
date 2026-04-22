@@ -1,0 +1,43 @@
+1. Cái bẫy mang tên "Hybrid Deployment" (Mục 3.2 & 3.3)
+Bạn chọn Hybrid để giữ dữ liệu PII ở On-premise. Nghe rất hay về mặt lý thuyết, nhưng về vận hành là một cơn ác mộng:
+
+Độ trễ (Latency) "vỡ trận": Một câu hỏi của sinh viên sẽ đi: User -> On-prem (Filter PII) -> Cloud (LLM) -> On-prem (RAG/Check lại) -> User. Việc "nhảy" qua lại giữa mạng nội bộ trường và Cloud sẽ khiến cái mục tiêu "Latency < 3s" của bạn trở nên cực kỳ xa xỉ.
+
+Đồng bộ hóa dữ liệu: Làm sao để Vector Database (FAISS) ở On-prem luôn khớp với các cập nhật tài liệu mới nhất từ Cloud nếu bạn dùng các công cụ quản lý file như Google Drive/OneDrive? Bạn chưa có cơ chế Sync dữ liệu.
+
+2. Sự mong manh của lớp "PII Scrubber"
+Trong file thảo luận, bạn coi lớp lọc dữ liệu cá nhân là "vạn năng".
+
+Thực tế: Nếu sinh viên nhập: "Mã số sinh viên của tôi là 2024123, hãy giải thích lỗi này", và cái Regex/NER của bạn bỏ sót mã số đó rồi đẩy lên Cloud OpenAI -> Bạn đã vi phạm bảo mật ngay lập tức.
+
+Cải thiện: Cần một cơ chế Anonymization (Ẩn danh hóa) thay vì chỉ lọc. Phải có một lớp kiểm định xác suất (probabilistic) thay vì chỉ dùng luật (rule-based).
+
+3. "Semantic Cache" là một con dao hai lưỡi (Mục 5.2)
+Bạn dự kiến dùng Semantic Cache để giảm 20% chi phí.
+
+Rủi ro: Trong giáo dục, tài liệu khóa học (Lab script) có thể thay đổi theo tuần. Nếu bạn cache câu trả lời từ tuần 1, nhưng đến tuần 2 giảng viên thay đổi yêu cầu bài Lab, chatbot sẽ trả về kết quả cũ (outdated).
+
+Cải thiện: Bạn thiếu cơ chế Cache Invalidation (Xóa cache) khi dữ liệu nguồn thay đổi. Nếu không có cái này, hệ thống của bạn sẽ bị sinh viên "tế" vì chỉ dẫn sai.
+
+4. Quy trình "Human Escalation" quá thủ công (Mục 6.2)
+Khi AI không trả lời được, bạn ghi: "Chuyển hướng cho TA xử lý".
+
+Vấn đề: Chuyển bằng cách nào? Gửi Email? Slack? Hay đợi TA vào dashboard xem? Nếu là hệ thống vận hành chuyên nghiệp, bạn cần một Ticketing System (như Jira/Zendesk mini). Nếu không, các câu hỏi bị AI "bỏ rơi" sẽ rơi vào hố đen và sinh viên sẽ không bao giờ nhận được câu trả lời.
+
+5. Giám sát (Monitoring) - Lỗ hổng lớn nhất
+Trong toàn bộ file thảo luận, tôi không thấy một dòng nào nói về việc giám sát hệ thống.
+
+Làm sao bạn biết khi nào server On-prem bị quá tải?
+
+Làm sao bạn biết API OpenAI đang bị "rate limit"?
+
+Cải thiện: Bạn cần bổ sung một lớp Log tập trung (như ELK stack hoặc ít nhất là Prometheus/Grafana) để theo dõi sức khỏe hệ thống.
+
+6. "Model Routing" - Đừng quá tin vào Flash (Mục 5.1)
+Bạn định dùng GPT-4o cho câu hỏi khó và Flash cho câu hỏi dễ để giảm 42% cost.
+
+Vấn đề: Việc phân loại câu hỏi "khó/dễ" bản thân nó cũng tốn Token và có sai số. Nếu bộ Router phân loại sai, đưa câu hỏi khó cho mô hình rẻ tiền, sinh viên sẽ nhận được câu trả lời rác.
+
+Cải thiện: Thay vì chỉ dựa vào Router, hãy dùng chiến lược Small-to-Large: Cho mô hình nhỏ thử trước, nếu độ tự tin (confidence score) thấp thì mới đẩy lên mô hình lớn.
+
+Lời khuyên thật lòng: Bản thảo này đang rất "ngọt ngào" ở phần kết quả, nhưng lại "rỗng" ở phần Middleware (lớp giữa) và Observability (khả năng quan sát). Nếu mang cái này đi vận hành thật, bạn sẽ mất ăn mất ngủ vì những lỗi vặt mà bạn không hề lường trước trong proposal này.
